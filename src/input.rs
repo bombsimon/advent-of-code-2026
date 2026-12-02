@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 use std::fs::File;
-use std::io::{stdin, stdout, BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Write, stdin, stdout};
 
 pub fn raw_file_for_day(day: i32) -> String {
     let input_file = format!("input/day{:02}", day);
@@ -39,9 +39,9 @@ pub fn test_vec(s: &str) -> Vec<String> {
 }
 
 #[cfg(test)]
-pub fn test_vec_raw(s: &str) -> String {
+pub fn test_vec_raw(s: &str, skip: usize) -> String {
     s.lines()
-        .skip(1)
+        .skip(skip)
         .map(|l| l.to_string())
         .collect::<Vec<_>>()
         .join("\n")
